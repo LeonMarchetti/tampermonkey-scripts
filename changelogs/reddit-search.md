@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] - 27-06-2026
+
+### Modificado
+
+- Cambié de lugar los inputs de Subreddit y Orden.
+
 ## [1.2.0] - 08-05-2026
 
 ### Agregado

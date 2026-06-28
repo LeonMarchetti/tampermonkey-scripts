@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Reddit Search
 // @namespace    http://tampermonkey.net/
-// @version      1.2.0
+// @version      1.2.1
 // @description  Trigger search dialog
 // @author       LeonAM
 // @match        https://www.reddit.com/*
@@ -304,8 +304,8 @@
         form.method = "dialog";
         form.append(
             buildInput("text", "Texto"),
-            buildCombo("sort", "Orden", SORT_OPTIONS),
             buildInput("subreddit", "Subreddit"),
+            buildCombo("sort", "Orden", SORT_OPTIONS),
             buildCombo("type", "Tipo", TYPE_OPTIONS),
             document.createElement("hr"),
             preview,
