@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.2] - 27-06-2026
+
+### Arreglado
+
+- (IA) Resuelto el bug donde al div del input de subreddit le faltaba agregar el flex para que el
+  ancho de los dos inputs sean iguales.
+    > Found the layout bug: the subreddit input is wrapped in a non-flex block, so
+    `input.style.flex = "1"` doesn't expand there. I’m patching the wrapper to use column flex and
+    a full width so the input matches the text field.
+
 ## [1.2.1] - 27-06-2026
 
 ### Modificado

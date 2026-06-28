@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Reddit Search
 // @namespace    http://tampermonkey.net/
-// @version      1.2.1
+// @version      1.2.2
 // @description  Trigger search dialog
 // @author       LeonAM
 // @match        https://www.reddit.com/*
@@ -282,7 +282,12 @@
             // Add suggestions container for subreddit input
             if (name === "subreddit") {
                 let wrapper = document.createElement("div");
+                wrapper.style.display = "flex";
+                wrapper.style.flexDirection = "column";
                 wrapper.style.flex = "1";
+                wrapper.style.width = "100%";
+                input.style.width = "100%";
+                suggestionsContainer.style.width = "100%";
                 wrapper.append(input, suggestionsContainer);
                 inputContainer.append(label, wrapper);
             } else {
