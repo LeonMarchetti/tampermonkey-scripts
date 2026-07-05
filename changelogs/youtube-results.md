@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2] - 04-07-2026
+
+### Arreglado
+
+- Ahora el valor por defecto de `addtoQueueSelector` en `AddToQueue` es `yt-list-item-view-model button`
+- `AddToQueue` en un video ahora solo toma `yt-lockup-view-model:hover` como parámetro
+
 ## [1.10.1] - 14-02-2026
 
 ### Arreglado

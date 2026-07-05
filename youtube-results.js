@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Results
 // @namespace    http://tampermonkey.net/
-// @version      1.10.1
+// @version      1.10.2
 // @description  Utilities to use in YouTube
 // @author       LeonAM
 // @match        https://www.youtube.com/*
@@ -195,12 +195,13 @@
      */
     function AddToQueue(hoverVideo,
                         menuSelector = "button",
-                        addToQueueSelector = "yt-list-item-view-model"
+                        addToQueueSelector = "yt-list-item-view-model button"
     ) {
         if (hoverVideo) {
             const menuButton = hoverVideo.querySelector(menuSelector);
             console.debug("[1] hoverVideo: ", hoverVideo);
             console.debug(`[1] Menu selector: "${menuSelector}"`);
+            console.debug("[1] menuButton: ", menuButton);
             console.debug(`[1] Click: "${menuButton.textContent.trim()}"`, menuButton);
             menuButton.click();
 
@@ -303,9 +304,7 @@
                     /* Feb-26: Simulates a click to the "Add to queue" button above the video's
                      * preview image in the right sidebar, second argument is null as it doesn't
                      * require waiting for the menu to open. */
-                    case "KeyQ": AddToQueue(document.querySelector("yt-lockup-view-model:hover"),
-                            "[aria-label='Añadir a la cola']",
-                            null);
+                    case "KeyQ": AddToQueue(document.querySelector("yt-lockup-view-model:hover"));
                         break;
                 }
             }
