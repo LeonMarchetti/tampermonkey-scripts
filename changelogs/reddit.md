@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.11.2] - 11-07-2026
+
+### Eliminado
+
+- Atajo **H** para ocultar publicaciones, ya hay uno provisto por el sitio
+
 ## [2.11.1] - 03-02-2026
 
 ### Arreglado
