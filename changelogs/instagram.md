@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.0] - 11-07-2026
+
+### Agregado
+
+- Listeners para las flechas de arriba y abajo para recorrer la galería de imágenes de un post.
+  - Selectores:
+    - Derecha/Siguiente: `"article [aria-label='Siguiente']"`
+    - Izquierda/Volver: `"article [aria-label='Volver']"`
+
 ## [1.4.1] - 10-02-2026
 
 ### Arreglado

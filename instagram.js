@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Instagram
 // @namespace    http://tampermonkey.net/
-// @version      1.4.1
+// @version      1.5.0
 // @description  Utilities for Instagram
 // @author       LeonAM
 // @match        https://www.instagram.com/*
@@ -74,4 +74,18 @@
 
     GM_registerMenuCommand("Get Summary", GetSummary);
     GM_registerMenuCommand("Get ID Note", GetIDNote);
+
+    document.addEventListener("keydown", e => {
+        if (e.altKey || e.ctrlKey || e.shiftKey) return;
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            e.stopPropagation();
+            document.querySelector("article [aria-label='Siguiente']")?.click();
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            e.stopPropagation();
+            document.querySelector("article [aria-label='Volver']")?.click();
+        }
+    }, true);
 })();
