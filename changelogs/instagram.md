@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.1] - 14-07-2026
+
+### Arreglado
+
+- La navegación de galería hacía fallar la navegación de historias porque no dejaba que las flechas
+  de arriba y abajo hagan navegar las historias por cuentas. Moví el código a la función
+  `navGallery` y uso un flag para bloquear la acción por defecto del listener si ĺos botones no se
+  encuentran
+
 ## [1.5.0] - 11-07-2026
 
 ### Agregado

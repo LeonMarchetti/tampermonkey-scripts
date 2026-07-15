@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Instagram
 // @namespace    http://tampermonkey.net/
-// @version      1.5.0
+// @version      1.5.1
 // @description  Utilities for Instagram
 // @author       LeonAM
 // @match        https://www.instagram.com/*
@@ -72,6 +72,19 @@
         console.debug(idNote);
     }
 
+    /**
+     * Navigates a post gallery clicking the prev/next buttons
+     *
+     * @param {string} action Volver/Siguiente for which button to press
+     * @returns {boolean} If button exists and click event performed successfully
+     */
+    function navGallery(action) {
+        const button = document.querySelector(`article [aria-label='${action}']`);
+        if (!button) return false;
+        button.click();
+        return true;
+    }
+
     GM_registerMenuCommand("Get Summary", GetSummary);
     GM_registerMenuCommand("Get ID Note", GetIDNote);
 
@@ -79,13 +92,15 @@
         if (e.altKey || e.ctrlKey || e.shiftKey) return;
 
         if (e.key === "ArrowDown") {
-            e.preventDefault();
-            e.stopPropagation();
-            document.querySelector("article [aria-label='Siguiente']")?.click();
+            if (navGallery("Siguiente")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
         } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            e.stopPropagation();
-            document.querySelector("article [aria-label='Volver']")?.click();
+            if (navGallery("Volver")) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
         }
     }, true);
 })();
