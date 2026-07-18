@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Instagram
 // @namespace    http://tampermonkey.net/
-// @version      1.5.1
+// @version      1.5.2
 // @description  Utilities for Instagram
 // @author       LeonAM
 // @match        https://www.instagram.com/*
@@ -79,7 +79,7 @@
      * @returns {boolean} If button exists and click event performed successfully
      */
     function navGallery(action) {
-        const button = document.querySelector(`article [aria-label='${action}']`);
+        const button = document.querySelector(`[role='presentation'] [aria-label='${action}']`)
         if (!button) return false;
         button.click();
         return true;

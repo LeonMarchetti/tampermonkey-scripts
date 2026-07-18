@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.2] - 18-07-2026
+
+### Arreglado
+
+- La navegación de galería hacía que no se pudiera navegar la página principal con las flechas de
+  arriba y abajo porque el selector coincidía con los botones de flechas de los posts, modifiqué el
+  selector para que solo coincida las flechas en la búsqueda con
+  `"[role='presentation'] [action='${action}']"`
+
 ## [1.5.1] - 14-07-2026
 
 ### Arreglado
