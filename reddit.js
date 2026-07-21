@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Reddit
 // @namespace    http://tampermonkey.net/
-// @version      2.11.2
+// @version      2.11.3
 // @description  Utilities for Reddit.com
 // @author       LeonAM
 // @match        https://www.reddit.com/*
@@ -225,7 +225,7 @@
      * @param {boolean} prev If wanting to browse to the previous image, to the next if false
      */
     function browseGallery(postId, prev = true) {
-        let carousel = postId ? document.querySelector(`gallery-carousel[post-id="t3_${postId}"]`)
+        let carousel = postId ? document.querySelector(`shreddit-async-loader gallery-carousel[post-id="t3_${postId}"]`)
             : (document.activeElement && document.activeElement.tagName !== "BODY")
             ? document.activeElement.parentElement.querySelector("gallery-carousel")
             : document.querySelector(`gallery-carousel:hover`);

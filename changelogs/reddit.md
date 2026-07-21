@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.11.3] - 21-07-2026
+
+### Arreglado
+
+- Reddit ahora permite navegar por una galería usando las flechas cuando está abierto el lightbox,
+  haciendo que la función del script se traslade por 2 imágenes. Cambié el selector de la galería
+  para solo coincidir cuando el lightbox esté cerrado:
+  `shreddit-async-loader gallery-carousel[post-id="t3_${postId}"]`
+
 ## [2.11.2] - 11-07-2026
 
 ### Eliminado
