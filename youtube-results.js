@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Results
 // @namespace    http://tampermonkey.net/
-// @version      1.10.2
+// @version      1.11.0
 // @description  Utilities to use in YouTube
 // @author       LeonAM
 // @match        https://www.youtube.com/*
@@ -216,6 +216,39 @@
         }
     }
 
+    /**
+     * Hides current video, by hovering the mouse cursor
+     *
+     * @param {Element?}    hoverVideo      Video to hide
+     * @param {string}      label           Button label, may change between pages
+     * @param {string}      menuSelector    DOM selector for menu button
+     * @param {string|null} hideSelector    DOM selector for "Hide" menu button
+     */
+    function HideVideo(hoverVideo,
+                       label = "Ocultar",
+                       menuSelector = "button",
+                       hideSelector = "yt-list-item-view-model.ytListItemViewModelHost button"
+    ) {
+        if (hoverVideo) {
+            const menuButton = hoverVideo.querySelector(menuSelector);
+            console.debug("[1] hoverVideo: ", hoverVideo);
+            console.debug(`[1] Menu selector: "${menuSelector}"`);
+            console.debug("[1] menuButton: ", menuButton);
+            console.debug(`[1] Click: "${menuButton.textContent.trim()}"`, menuButton);
+            menuButton.click();
+
+            if (hideSelector) {
+                setTimeout(() => {
+                    const menuItem = [...document.querySelectorAll(hideSelector)]
+                        .filter(item => item.innerText.includes(label))[0];
+                    console.debug(`[2] Selector: "${hideSelector}"`);
+                    console.debug("[2] Click:", menuItem);
+                    menuItem.click();
+                }, 100);
+            }
+        }
+    }
+
     /** Gets the video/s of the current page to work on */
     function getVideo() {
         let videos = Array.from(document.getElementsByTagName("video"));
@@ -286,7 +319,7 @@
         }
 
         // Hotkeys for playlist pages
-        if (window.location.href.includes("playlist")) {
+        /* if (window.location.href.includes("playlist")) {
             // CTRL + ALT
             if (ctrl && alt && !shift) {
                 switch (e.code) {
@@ -295,12 +328,13 @@
                         downloadPlaylistVideoList(); break;
                 }
             }
-        }
+        } */
 
         // Hotkeys for video pages
         if (url.pathname === "/watch") {
             if (!ctrl && !alt && !shift) {
                 switch (e.code) {
+                    case "KeyH": HideVideo(document.querySelector("yt-lockup-view-model:hover"), "No me interesa"); break;
                     /* Feb-26: Simulates a click to the "Add to queue" button above the video's
                      * preview image in the right sidebar, second argument is null as it doesn't
                      * require waiting for the menu to open. */
@@ -322,6 +356,7 @@
         if (locator.isSubscriptionsPage()) {
             if (!ctrl && !alt && !shift) {
                 switch (e.code) {
+                    case "KeyH": HideVideo(document.querySelector("ytd-rich-item-renderer:hover")); break;
                     case "KeyQ":
                         AddToQueue(document.querySelector("ytd-rich-item-renderer:hover"));
                         break;

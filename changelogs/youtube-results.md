@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.11.0] - 25-12-2026
+
+### Agregado
+
+- Función `HideVideo` para ocultar el video bajo el cursor.
+  - Copié el código de `AddToQueue`
+  - Labels de los botones según la página, en los demás no aparece la opción:
+    - Suscripciones: `"Ocultar"`, puesto por defecto
+    - Videos: `"No me interesa"`
+
 ## [1.10.2] - 04-07-2026
 
 ### Arreglado
