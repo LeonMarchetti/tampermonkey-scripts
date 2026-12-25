@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.0] - 25-12-2026
+
+### Agregado
+
+- Función `selectVideoMenu` para seleccionar el item del menu del video seleccionado debajo del
+  cursor del mouse.
+  - Reemplaza a `AddToQueue` y `HideVideo` al elegir el ítem según el `label`.
+
 ## [1.11.0] - 25-12-2026
 
 ### Agregado
